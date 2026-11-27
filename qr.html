@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR-Codes – Planetenweg</title>
+<link rel="stylesheet" href="css/qr.css">
+<script src="planeten.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/qr-seite.js" defer></script>
+</head>
+<body>
+  <div class="kopf">
+    <h1>QR-Codes für den Planetenweg</h1>
+    <p>Jeder Code öffnet direkt das 3D-Modell einer Station. Die Adresse wird automatisch aus dieser Seite übernommen –
+       deshalb diese Seite <strong>über Moodle</strong> öffnen (nicht vom eigenen PC). Vor dem Drucken einen Code mit dem Handy
+       testen, am besten in einem privaten Browserfenster (so, wie es ein Schülerhandy ohne Anmeldung sieht).</p>
+    <label class="feld">Adresse der Startseite
+      <input type="url" id="basis" spellcheck="false" autocomplete="off">
+    </label>
+    <div class="zeile">
+      <div class="modus" role="group" aria-label="Umfang">
+        <button type="button" id="btn-kurz" aria-pressed="true">Kurzfassung (10 Stationen)</button>
+        <button type="button" id="btn-alle" aria-pressed="false">Alle Stationen</button>
+      </div>
+      <button type="button" class="drucken" id="btn-drucken">Drucken</button>
+    </div>
+    <div class="fehler" id="fehler" hidden></div>
+  </div>
+  <div class="karten" id="karten"></div>
+</body>
+</html>

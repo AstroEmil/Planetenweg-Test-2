@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Planetenweg</title>
+  <link rel="stylesheet" href="css/stil.css">
+  <!-- Alles liegt im Paket selbst: keine Internetquelle außer dem Moodle-Server -->
+  <script type="module" src="js/model-viewer.min.js"></script>
+  <script src="planeten.js"></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="kopf">
+    <small id="oberzeile">Planetenweg</small>
+    <h1 id="titel">Übersicht</h1>
+  </header>
+
+  <nav class="auswahl" id="auswahl" aria-label="Objekt auswählen" hidden></nav>
+
+  <div class="fehler" id="fehler" role="alert" hidden></div>
+
+  <!-- Das Modell steht ganz oben: nach dem Scannen sofort sichtbar -->
+  <div class="buehne">
+    <model-viewer id="viewer"
+      alt="3D-Modell"
+      camera-controls disable-pan touch-action="pan-y"
+      interaction-prompt="auto" environment-image="neutral" shadow-intensity="0">
+      <div class="ladebalken" slot="progress-bar" id="ladebalken" hidden>
+        <span id="ladetext">Modell wird geladen …</span>
+        <div class="balken"><div id="balken-fuellung"></div></div>
+      </div>
+    </model-viewer>
+  </div>
+
+  <div class="leiste">
+    <div class="modus" role="group" aria-label="Darstellung">
+      <button type="button" id="btn-normiert" aria-pressed="true">Normiert</button>
+      <button type="button" id="btn-vergleich" aria-pressed="false">Größenvergleich</button>
+    </div>
+    <button type="button" class="knopf-rund" id="btn-reset" aria-label="Ansicht zurücksetzen" title="Ansicht zurücksetzen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+    </button>
+  </div>
+
+  <!-- Infokarten und Infotexte: großer Knopf je Art, weitere Dateien (z. B. Monde) darunter.
+       Alle öffnen den Leser direkt auf dieser Seite. -->
+  <div class="material" id="material">
+    <div class="material-haupt" id="material-haupt"></div>
+    <div class="material-mehr" id="material-mehr" hidden></div>
+  </div>
+
+  <figure class="vergleich" id="vergleich" hidden>
+    <svg id="vergleich-svg" viewBox="0 0 320 160" role="img" aria-label="Größenvergleich"></svg>
+    <figcaption id="vergleich-text"></figcaption>
+  </figure>
+
+  <p class="daten" id="daten"></p>
+  <p class="fuss">Drehen: wischen oder mit der Maus ziehen · Zoomen: mit zwei Fingern oder dem Mausrad</p>
+  <p class="fuss" id="lehrkraft" hidden><a href="qr.html">QR-Codes für die Stationen drucken (Lehrkraft)</a></p>
+</main>
+
+<!-- Leser für Infokarten und Infotexte (liegt über der Seite, „Zurück“ führt wieder zum Modell) -->
+<section class="leser" id="leser" role="dialog" aria-modal="true" aria-labelledby="leser-titel" hidden>
+  <header class="leser-kopf">
+    <button type="button" class="leser-zurueck" id="leser-zu">‹ Zurück zum Modell</button>
+    <div class="leser-zoom" role="group" aria-label="Schriftgröße">
+      <button type="button" id="leser-kleiner" aria-label="Kleiner">−</button>
+      <button type="button" id="leser-groesser" aria-label="Größer">+</button>
+    </div>
+  </header>
+  <h2 class="leser-titel" id="leser-titel">Infotext</h2>
+  <div class="leser-seiten" id="leser-seiten" tabindex="0"></div>
+  <p class="leser-fuss"><a id="leser-datei" href="#" target="_blank" rel="noopener">PDF-Datei öffnen</a></p>
+</section>
+</body>
+</html>
